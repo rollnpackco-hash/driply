@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIPLY | نظام إدارة المصابغ والمغاسل الذكي</title>
+    <!-- خط تجوال العربي الفاخر -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0A2540;
+            --primary-blue: #0066CC;
+            --accent-cyan: #00A8E8;
+            --light-bg: #F4F8FB;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --gold-accent: #F59E0B;
+            --shadow-soft: 0 10px 30px rgba(10, 37, 64, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 102, 204, 0.15);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ================= الهيدر وشريط التنقل ================= */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 168, 232, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .brand img {
+            height: 55px;
+            width: auto;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .brand-text h1 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 168, 232, 0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.5);
+        }
+
+        /* ================= القسم الافتتاحي HERO ================= */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0F3A66 60%, #0066CC 100%);
+            color: #fff;
+            padding: 90px 24px 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 168, 232, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 168, 232, 0.2);
+            border: 1px solid rgba(0, 168, 232, 0.5);
+            color: #7DD3FC;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 span {
+            color: var(--accent-cyan);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #CBD5E1;
+            margin-bottom: 35px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.4s;
+        }
+
+        .hero-visual img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ================= العناوين العامة للأقسام ================= */
+        .section-padding {
+            padding: 85px 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 0.95rem;
+            background: rgba(0, 102, 204, 0.1);
+            padding: 5px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .section-header h3 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ================= قسم العرض الحي للنظام S1 & S2 ================= */
+        .live-system-wrapper {
+            background: #fff;
+            border-radius: 28px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 102, 204, 0.08);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        .screen-card {
+            background: var(--light-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .browser-bar {
+            background: var(--primary-dark);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .browser-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-red { background: #EF4444; }
+        .dot-yellow { background: #F59E0B; }
+        .dot-green { background: #10B981; }
+
+        .screen-badge {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            font-weight: 900;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .screen-img-container {
+            position: relative;
+            cursor: zoom-in;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .screen-img-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .screen-img-container:hover img {
+            transform: scale(1.015);
+        }
+
+        .screen-details {
+            padding: 25px 30px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .screen-details h4 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .screen-details p {
+            color: var(--text-muted);
+            max-width: 750px;
+        }
+
+        /* ================= شبكة المميزات المرقمة 1 - 12 ================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 168, 232, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-cyan);
+        }
+
+        .feature-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .feature-num {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 1.6rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 168, 232, 0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-item h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* ================= معرض البروشورات والصور التسويقية 1 - 7 ================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .gallery-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 1px solid #E2E8F0;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-img-box {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #E2E8F0;
+        }
+
+        .gallery-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img-box img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 37, 64, 0.8), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-caption h5 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .gallery-tag {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* ================= الفوتر والتواصل ================= */
+        footer {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 70px 24px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand img {
+            height: 65px;
+            background: #fff;
+            padding: 8px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #E2E8F0;
+        }
+
+        .contact-list a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .contact-list a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-list i {
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            width: 24px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        /* ================= عارض الصور المكبرة Lightbox ================= */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(10, 37, 64, 0.92);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 88vh;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: #EF4444;
+        }
+
+        /* ================= التجاوب مع الجوال ================= */
+        @media (max-width: 960px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-content h2 {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="images/logo.jpg" alt="Driply Laundry System Logo">
+                <div class="brand-text">
+                    <h1>DRIPLY</h1>
+                    <span>LAUNDRY SYSTEM</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#live-screens">واجهات النظام الحية</a></li>
+                <li><a href="#features">المميزات المتكاملة (1-12)</a></li>
+                <li><a href="#gallery">العروض التوضيحية</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+
+            <a href="https://wa.me/96597524240" target="_blank" class="cta-btn">
+                <i class="fa-brands fa-whatsapp"></i> اطلب عرضاً توضيحياً
+            </a>
+        </div>
+    </header>
+
+    <!-- القسم الافتتاحي Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> الحل السحابي الأول لإدارة المصابغ والمغاسل</span>
+                <h2>خل مصبغتك تشتغل باحتراف وتكبر أسرع مع نظام <span>DRIPLY</span></h2>
+                <p>نظام سحابي متكامل يجمع لك شاشة الكاشير الذكية، إدارة السائقين والتوصيل، نظام الاشتراكات، روابط الدفع، والتقارير المالية الدقيقة في منصة واحدة سهلة وآمنة.</p>
+                <div class="hero-actions">
+                    <a href="#live-screens" class="cta-btn">
+                        <i class="fa-solid fa-desktop"></i> شاهد صور النظام الحية (S1 - S2)
+                    </a>
+                    <a href="#features" class="btn-outline">
+                        <i class="fa-solid fa-list-check"></i> استكشف جميع المميزات
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="images/7.jpeg" alt="نظام Driply المتكامل لإدارة المصابغ">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الصور الحية من داخل السيستم S1 و S2 -->
+    <section id="live-screens" class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">تجربة حقيقية من داخل النظام</span>
+            <h3>واجهات النظام الحية (Live System Screens)</h3>
+            <p>استعرض شاشات التشغيل الفعلية لنظام Driply المصممة لسرعة الأداء وسهولة الاستخدام اليومي للموظفين والإدارة (اضغط على أي شاشة للتكبير).</p>
+        </div>
+
+        <div class="live-system-wrapper">
+            <div class="showcase-grid">
+                
+                <!-- شاشة S1 -->
+                <div class="screen-card">
+                    <div class="browser-bar">
+                        <div class="browser-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span>شاشة الكاشير ونقطة البيع الذكية (POS)</span>
+                        <span class="screen-badge">صورة حية: S1</span>
+                    </div>
+                    <div class="screen-img-container" onclick="openLightbox('images/S1.png')">
+                        <img src="images/S1.png" alt="شاشة الكاشير الحية S1 - نظام Driply">
+                    </div>
+                    <div class="screen-details">
+                        <div>
+                            <h4>S1 — شاشة كاشير مصبغة احترافية وسريعة</h4>
+                            <p>تصنيف ذكي للأصناف (غسيل وكوي، كوي، دراي كلين)، تقسيم حسب الفئات (رجالي، نسائي، مفروشات، أطفال)، البحث الفوري برقم الهاتف أو كود العميل، دعم الطلبات المستعجلة، وإدارة رصيد المحفظة والاشتراكات بضغطة زر.</p>
+                        </div>
+                        <button class="cta-btn" style="border:none; cursor:pointer;" onclick="openLightbox('images/S1.png')">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> تكبير الشاشة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شاشة S2 -->
+                <div class="screen-card">
+                    <div class="browser-bar">
+                        <div class="browser-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span>لوحة التحكم الرئيسية والتقارير الإحصائية (Dashboard)</span>
+                        <span class="screen-badge">صورة حية: S2</span>
+                    </div>
+                    <div class="screen-img-container" onclick="openLightbox('images/S2.png')">
+                        <img src="images/S2.png" alt="لوحة التحكم الحية S2 - نظام Driply">
+                    </div>
+                    <div class="screen-details">
+                        <div>
+                            <h4>S2 — لوحة قيادة شاملة ومؤشرات أداء لحظية</h4>
+                            <p>متابعة شاملة لجميع الفروع، إحصائيات المستخدمين، العملاء، الباقات، الخدمات، ورسوم بيانية تفاعلية للمبيعات خلال آخر 30 يوماً بالدينار الكويتي (KWD)، مع قائمة جانبية متكاملة لإدارة السائقين، المصروفات، والمشتريات.</p>
+                        </div>
+                        <button class="cta-btn" style="border:none; cursor:pointer;" onclick="openLightbox('images/S2.png')">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> تكبير الشاشة
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات المرقمة من 1 إلى 12 -->
+    <section id="features" class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">كل ما تحتاجه في مكان واحد</span>
+            <h3>المميزات المتكاملة لنظام Driply</h3>
+            <p>مجموعة متكاملة من الأدوات المصممة خصيصاً لتنظيم دورة العمل في المصابغ والمغاسل وزيادة الأرباح.</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- 1 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">1</span>
+                        <div class="feature-icon"><i class="fa-solid fa-cash-register"></i></div>
+                    </div>
+                    <h4>شاشة بيع مخصصة للمصابغ (POS Smart)</h4>
+                    <p>شاشة كاشير سريعة تدعم تحديد نوع الخدمة (غسيل، كوي، دراي كلين) والقطعة بكل سهولة لإنجاز الفواتير في ثوانٍ.</p>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">2</span>
+                        <div class="feature-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    </div>
+                    <h4>إدارة فواتير الكاش</h4>
+                    <p>تسجيل وإدارة جميع عمليات الدفع النقدي والكي نت بدقة عالية مع إمكانية طباعة الإيصالات فوراً.</p>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">3</span>
+                        <div class="feature-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                    </div>
+                    <h4>نظام اشتراكات ذكي وباقات خاصة</h4>
+                    <p>إنشاء وإدارة باقات الاشتراك للعملاء سواء بنظام الرصيد المالي أو عدد القطع، مع خصم تلقائي عند كل طلب.</p>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">4</span>
+                        <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    </div>
+                    <h4>تتبع ومتابعة الاشتراكات</h4>
+                    <p>معرفة الرصيد المتبقي لكل عميل وسجل استهلاكه وتاريخ انتهاء الباقة لضمان تجديد الاشتراكات باستمرار.</p>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">5</span>
+                        <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    </div>
+                    <h4>إدارة السائقين والتوصيل</h4>
+                    <p>تنظيم عمليات الاستلام من منزل العميل والتسليم، وتوزيع المهام على السائقين ومتابعة تحركاتهم بكفاءة.</p>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">6</span>
+                        <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    </div>
+                    <h4>تطبيق السائق وتطبيق المسؤول</h4>
+                    <p>تطبيق خاص للسائق لاستلام الطلبات وتحديث حالتها ميدانياً، وتطبيق للمدير لمراقبة سير العمل لحظة بلحظة.</p>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">7</span>
+                        <div class="feature-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+                    </div>
+                    <h4>تتبع الطلبات في الوقت الفعلي</h4>
+                    <p>مراقبة حالة كل قطعة ملابس بدءاً من الاستلام، مروراً بالغسيل والكوي والتغليف، وحتى التسليم للعميل.</p>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">8</span>
+                        <div class="feature-icon"><i class="fa-solid fa-link"></i></div>
+                    </div>
+                    <h4>فواتير إلكترونية وروابط دفع آمنة</h4>
+                    <p>إرسال الفواتير الإلكترونية للعملاء مرفقة بروابط دفع سهلة وآمنة لتحصيل المستحقات عن بُعد بكل يسر.</p>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">9</span>
+                        <div class="feature-icon"><i class="fa-solid fa-comment-sms"></i></div>
+                    </div>
+                    <h4>إشعارات وتنبيهات SMS للعملاء</h4>
+                    <p>إرسال رسائل نصية وتنبيهات تلقائية للعميل عند استلام الطلب وعند جاهزيته للتسليم لتعزيز ثقة العملاء.</p>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">10</span>
+                        <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <h4>تقارير مالية ومحاسبية دقيقة</h4>
+                    <p>قرارات أفضل تبدأ من أرقام واضحة؛ مراجعة الفواتير والمبيعات والمصروفات والأرباح بصورة منظمة وشاملة.</p>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">11</span>
+                        <div class="feature-icon"><i class="fa-solid fa-cloud"></i></div>
+                    </div>
+                    <h4>نظام سحابي لإدارة الأعمال من أي مكان</h4>
+                    <p>مصبغتك تحت إدارتك وين ما كنت! تابع مبيعاتك وفروعك من الجوال أو التابلت أو الكمبيوتر على مدار الساعة.</p>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="feature-item">
+                <div>
+                    <div class="feature-top">
+                        <span class="feature-num">12</span>
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    </div>
+                    <h4>أمن وسهل الاستخدام ويدعم التوسع</h4>
+                    <p>حماية عالية لبياناتك مع صلاحيات مخصصة للموظفين، وبنية مرنة تدعم نمو وتوسع مصبغتك لعدة فروع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض البطاقات البصرية للنظام (1.jpeg - 7.jpeg) -->
+    <section id="gallery" class="section-padding">
+        <div class="section-header">
+            <span class="section-tag">نظرة بصرية شاملة</span>
+            <h3>حلول Driply المتكاملة بالصور</h3>
+            <p>استعرض تفاصيل كل وحدة في النظام من الكاشير إلى تطبيق السائق والتقارير المحاسبية.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- صورة 1 -->
+            <div class="gallery-card" onclick="openLightbox('images/1.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/1.jpeg" alt="كاشير مصبغة Driply">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>كاشير مصبغة متكامل</h5>
+                    <span class="gallery-tag">POS</span>
+                </div>
+            </div>
+
+            <!-- صورة 2 -->
+            <div class="gallery-card" onclick="openLightbox('images/2.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/2.jpeg" alt="إدارة شاملة لأعمال المصبغة">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>إدارة شاملة من مكان واحد</h5>
+                    <span class="gallery-tag">All-in-One</span>
+                </div>
+            </div>
+
+            <!-- صورة 3 -->
+            <div class="gallery-card" onclick="openLightbox('images/3.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/3.jpeg" alt="كل شغلك يصير بنظام واحد">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>رتب شغلك وخل الإدارة أسهل</h5>
+                    <span class="gallery-tag">Smart System</span>
+                </div>
+            </div>
+
+            <!-- صورة 4 -->
+            <div class="gallery-card" onclick="openLightbox('images/4.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/4.jpeg" alt="6 أمور تديرها من مكان واحد">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>مصبغتك تحت إدارتك وين ما كنت</h5>
+                    <span class="gallery-tag">Cloud Access</span>
+                </div>
+            </div>
+
+            <!-- صورة 5 -->
+            <div class="gallery-card" onclick="openLightbox('images/5.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/5.jpeg" alt="قرارات أفضل تبدأ من أرقام واضحة">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>تقارير مالية ومحاسبية دقيقة</h5>
+                    <span class="gallery-tag">Accounting</span>
+                </div>
+            </div>
+
+            <!-- صورة 6 -->
+            <div class="gallery-card" onclick="openLightbox('images/6.jpeg')">
+                <div class="gallery-img-box">
+                    <img src="images/6.jpeg" alt="إدارة السائقين والتوصيل">
+                    <div class="gallery-overlay"><span><i class="fa-solid fa-expand"></i> اضغط لعرض البطاقة كاملة</span></div>
+                </div>
+                <div class="gallery-caption">
+                    <h5>إدارة السائقين واستلام الطلبات</h5>
+                    <span class="gallery-tag">Delivery App</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Driply Logo">
+                <p>نظام Driply لإدارة المصابغ والمغاسل — الحل المتكامل لتنظيم وتنمية أعمالك في مجال خدمات الغسيل والتنظيف الجاف بأحدث التقنيات السحابية.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-chevron-left"></i><a href="#live-screens">واجهات النظام الحية (S1 - S2)</a></li>
+                    <li><i class="fa-solid fa-chevron-left"></i><a href="#features">قائمة المميزات (1 - 12)</a></li>
+                    <li><i class="fa-solid fa-chevron-left"></i><a href="#gallery">البروشورات التعريفية</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>تواصل معنا واحجز نسختك</h4>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:97524240" dir="ltr">97524240</a> | <a href="tel:97887580" dir="ltr">97887580</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-globe"></i>
+                        <a href="https://driplykw.com" target="_blank">driplykw.com</a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>الكويت - المرقاب - شارع عبدالله المبارك - برج علي - دور 8</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            جميع الحقوق محفوظة &copy; 2026 نظام DRIPLY لإدارة المصابغ والمغاسل (driplykw.com)
+        </div>
+    </footer>
+
+    <!-- نافذة تكبير الصور Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="صورة مكبرة">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // إغلاق نافذة التكبير بزر Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
